@@ -63,13 +63,15 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 #trees{bottom:43.5%;height:120px;background-size:640px 120px;animation:scrollT calc(10s / var(--k)) linear infinite}
 @keyframes scrollH{to{background-position-x:-900px}}
 @keyframes scrollT{to{background-position-x:-640px}}
-#road{position:absolute;left:0;right:0;top:57%;height:18%;min-height:90px;background:linear-gradient(#7a7f92,#666b7d);box-shadow:0 -8px 0 #b9bfcc,0 8px 0 #b9bfcc}
+#road{position:absolute;left:0;right:0;top:57%;height:max(18%,90px);background:linear-gradient(#7a7f92,#666b7d);box-shadow:0 -8px 0 #b9bfcc,0 8px 0 #b9bfcc}
 #road::before,#road::after{content:'';position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#ff6b6b 0 30px,#fff 30px 60px);animation:scrollR calc(1.2s / var(--k)) linear infinite}
 #road::before{top:-8px}#road::after{bottom:-8px}
 #road i{position:absolute;left:0;right:0;top:calc(50% - 4px);height:8px;background:repeating-linear-gradient(90deg,#fff 0 50px,transparent 50px 120px);animation:scrollD calc(.9s / var(--k)) linear infinite}
 @keyframes scrollR{to{background-position-x:-60px}}
 @keyframes scrollD{to{background-position-x:-120px}}
-#carBox{position:absolute;left:50%;bottom:calc(25% - 4px);width:min(64vw,390px);transform:translateX(-50%);cursor:pointer;z-index:2;transition:bottom .5s cubic-bezier(.3,1.3,.5,1)}
+/* the wheels always stand on the lower half of the road: same numbers as #road (top 57%, height max(18%,90px));
+   on short screens (a phone on its side) the car is made smaller so it fits on the road */
+#carBox{--W:min(64vw,390px,max(48vh,170px));position:absolute;left:50%;bottom:calc(43% - .85 * max(18%,90px) - .05 * var(--W));width:var(--W);transform:translateX(-50%);cursor:pointer;z-index:2;transition:bottom .5s cubic-bezier(.3,1.3,.5,1)}
 #carBox svg{display:block;width:100%;height:auto;overflow:visible}
 #carBox .ride{animation:ride calc(.5s / var(--k)) ease-in-out infinite alternate}
 @keyframes ride{to{transform:translateY(-2px)}}
@@ -77,7 +79,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 @keyframes carDrop{0%{transform:translateY(-80px) scale(.7);opacity:0}50%{opacity:1}100%{transform:none}}
 #carBox.jump .ride{animation:carJump .6s}
 @keyframes carJump{30%{transform:translateY(-26px) rotate(-4deg)}60%{transform:translateY(0) scale(1.04,.94)}}
-.whl{animation:spin calc(.7s / var(--k)) linear infinite}
+.whl{animation:spin calc(.7s / var(--k)) linear infinite;transform-box:fill-box;transform-origin:center} /* turn each wheel around its own middle on every browser */
 @keyframes spin{to{transform:rotate(360deg)}}
 .puff{animation:puff calc(1.4s / var(--k)) ease-out infinite;opacity:0}
 @keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.7}100%{transform:translate(-40px,-14px) scale(1.8);opacity:0}}
@@ -143,7 +145,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 .scard.on{border-color:#2fbf55;background:linear-gradient(#efffef,#c9f5d3);box-shadow:0 5px 0 #8fd9a2}
 .scard.on::after{content:'✔';position:absolute;top:-8px;right:-6px;width:30px;height:30px;border-radius:50%;background:#2fbf55;color:#fff;font-size:18px;display:grid;place-items:center;border:3px solid #fff}
 .bolts{font-size:18px;letter-spacing:1px}
-body.garage #carBox{bottom:calc(100% - 78px - min(64vw,390px) * .55)}
+body.garage #carBox{bottom:calc(100% - 78px - var(--W) * .55)}
 body.garage #dock{display:none}
 /* in the garage the car stands on a lift */
 #carBox::after{content:'';position:absolute;left:6%;right:6%;bottom:2%;height:12px;border-radius:6px;background:linear-gradient(#b9bfcc,#868e96);box-shadow:0 30px 0 -4px #868e96;opacity:0;transition:opacity .4s;z-index:-1}
@@ -298,6 +300,21 @@ html[lang=en] .credit.sm{direction:ltr}
 .bird .bb{font-size:46px;display:inline-block;animation:flap .3s ease-in-out infinite alternate}
 @keyframes flap{to{transform:translateY(-7px) scaleY(.82)}}
 .bflag{background:#fff;color:#ff5277;font-weight:800;font-size:28px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:4px solid #ffc83d;margin-top:2px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+
+/* a phone on its side: lift the road so the buttons at the bottom never cover the car, and make the buttons smaller */
+@media (max-height:500px) and (orientation:landscape){
+ #scene{background:linear-gradient(#6ec6fb 0%,#c9efff 41%,#9be07a 41%,#7cc95a 100%)}
+ #scene.night{background:linear-gradient(#6ec6fb 0%,#c9efff 41%,#4f8a3c 41%,#3f7a30 100%)}
+ .nightsky{height:41%}
+ #road{top:42%}
+ #hills,#trees{bottom:58.5%}
+ .rsg{bottom:58%}
+ #carBox{bottom:calc(58% - .85 * max(18%,90px) - .05 * var(--W))}
+ .big{font-size:15px}
+ .big .ic{width:60px;height:60px;font-size:30px;border-radius:20px;border-width:3px}
+ .big.play .ic{width:72px;height:72px;font-size:38px;border-radius:24px}
+ #dock{bottom:6px}
+}
 
 /* ---------- memory game ---------- */
 .g4{background:linear-gradient(#d29bff,#8a4fe0)}
@@ -996,7 +1013,7 @@ function carSVG(cfg,o={}){
   s+=`<ellipse cx="${B.head[0]}" cy="${B.head[1]}" rx="5" ry="6" fill="#fff6b0" stroke="${dark}" stroke-width="2"/><rect x="${B.tail[0]-3}" y="${B.tail[1]-5}" width="7" height="10" rx="2" fill="#ff3b3b" stroke="${dark}" stroke-width="1.5"/>`;
   if(has('x_letter')){const [x,y]=B.stk;s+=`<circle cx="${x}" cy="${y}" r="13.5" fill="#fff" stroke="${dark}" stroke-width="2"/><text x="${x}" y="${y+1}" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="800" fill="#ff5277" font-family="'Baloo Bhaijaan 2','Segoe UI',sans-serif">${cfg.ch||'أ'}</text>`;}
   if(has('x_light')){const [x,y]=B.roof;s+=`<rect x="${x-13}" y="${y-5}" width="26" height="6" rx="2" fill="#5c5f6e"/><path class="blink" d="M${x-11} ${y-5} q0 -10 11 -10 v10z" fill="#ff3b3b"/><path class="blink2" d="M${x} ${y-15} q11 0 11 10 h-11z" fill="#3b8bff"/>`;}
-  for(const x of B.w)s+=`<g${o.spin?' class="whl"':''} style="transform-origin:${x}px ${wy}px">${wheelArt(x,wy,B.r,cfg.wheel.slice(2))}</g>`;
+  for(const x of B.w)s+=`<g${o.spin?' class="whl"':''}>${wheelArt(x,wy,B.r,cfg.wheel.slice(2))}</g>`;
   return s+'</g></svg>';
 }
 // the same car seen from above, for the race (front at the top)
