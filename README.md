@@ -11,6 +11,8 @@ Designed by Nour Eldin Salah — a sadaqah jariyah for his parents, may God forg
 
 ▶️ **العب مباشرة في المتصفح / Play in the browser:** https://nourmarzouka.github.io/letter-cars-game/
 
+⬇️ **تحميل للعب بدون إنترنت / Download for offline play:** https://nourmarzouka.github.io/letter-cars-game/portable/LetterCars.html
+
 بدون إنترنت: افتح الملف [`portable/LetterCars.html`](portable/LetterCars.html) في أي متصفح، على الهاتف أو الكمبيوتر.
 Offline: open [`portable/LetterCars.html`](portable/LetterCars.html) in any browser, on a phone or a computer.
 
